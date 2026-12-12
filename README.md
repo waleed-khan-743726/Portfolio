@@ -1,5 +1,14 @@
 # Muhammad Waleed — Portfolio
 
-Personal portfolio for AI engineering, full-stack product development, voice AI, and computer vision.
+A personal portfolio for AI engineering, full-stack development, and applied machine learning.
 
-The static site lives at the repository root and can be opened through `index.html` or deployed to a static host.
+## Run locally
+
+Open `index.html` in a browser. The site uses plain HTML, CSS, and JavaScript. Google Fonts load from the web.
+
+## Sections
+
+- Selected work in voice AI, computer vision, speech emotion recognition, and web product engineering
+- Resume-backed experience, education, and certifications
+- Core AI and full-stack capabilities
+- Contact links and downloadable resume
