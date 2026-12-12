@@ -1,0 +1,6 @@
+.tools/
+.cache/
+__pycache__/
+assets/waleed-portrait-before-solid-bg.jpg
+assets/waleed-cutout-preview.png
+assets/waleed-solid-bg.jpg
