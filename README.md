@@ -1,14 +1,22 @@
 # Muhammad Waleed — Portfolio
 
-A responsive, portrait-led portfolio for AI engineering and full-stack product work. The visual direction follows a clean editorial CV layout with a warm off-white canvas and lime accents.
+Static, accessible portfolio website deployed on Vercel.
 
 ## Run locally
 
-Open `index.html` in a browser. This static site uses HTML, CSS, and JavaScript. Google Fonts load from the web.
+Serve this directory over HTTP (case-study pages load shared JSON data):
 
-## Sections
+    python -m http.server 4173
 
-- Profile and selected impact
-- Resume-backed experience, education, and certifications
-- AI, voice, computer vision, software, and cloud capabilities
-- Project case studies and contact links
+Open http://localhost:4173.
+
+## Source
+
+- HTML, CSS, and vanilla JavaScript; no package manager or build step.
+- Project case studies live under projects/<slug>/.
+- projects/case-study-data.json holds evidence-based project details.
+- assets/ contains the portrait, résumé, project samples, social preview, and favicon.
+
+The site is connected to the main branch of the Portfolio GitHub repository; a push to that branch triggers Vercel production deployment.
+
+

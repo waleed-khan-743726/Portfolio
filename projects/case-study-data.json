@@ -1,0 +1,111 @@
+{
+ "concrete-crack-detection":{
+  "number":"01","category":"Flagship · Computer vision · Deep learning","title":"Concrete crack detection & analysis",
+  "intro":"An offline inspection-support application combining pixel-level crack segmentation, calibrated geometric measurement, and report generation.",
+  "repository":"https://github.com/waleed-khan-743726/AegisCrack_Detection_System","source":"View public repository ↗",
+  "technologies":["Python","PyTorch","U-Net · ResNet34","ONNX Runtime","FastAPI","React · TypeScript"],
+  "metrics":[["9,696","image/mask pairs"],["0.785","held-out test Dice"],["0.646","held-out test IoU"],["0.815","hairline-crack Dice"]],
+  "note":"Segmentation metrics describe mask overlap, not physical measurement accuracy or structural safety. Physical estimates depend on image quality and correct user calibration.",
+  "images":[["../../assets/crack-original.webp","Original concrete sample from the repository."],["../../assets/crack-mask.webp","Predicted binary crack mask from the repository sample."],["../../assets/crack-overlay.webp","Predicted crack segmentation overlay from the repository sample."]],
+  "sections":[
+   {"label":"01 / THE PROBLEM","title":"From image to inspection evidence","body":"Manual crack inspection can be time-consuming and subjective. This project explores image-based crack localization, measurement assistance, and structured reporting as an offline workflow.","points":["Detect cracks in concrete images","Produce pixel-level segmentation","Estimate dimensions after calibration","Export inspection outputs"]},
+   {"label":"02 / DATA","title":"Labeled image-mask pairs","body":"The training set combines CrackSeg9k and DeepCrack, with approximately 9,696 paired images and masks. Preparation validates pairs, preserves alignment, and applies consistent resizing and preprocessing.","points":["Dataset manifest and pair validation","Illumination and CLAHE experimentation","Consistent training and test workflow"]},
+   {"label":"03 / MODEL","title":"U-Net with a ResNet34 encoder","body":"A supervised semantic-segmentation model predicts a crack mask for each input. Dice-based loss supports thin foreground structures; the encoder-decoder retains spatial detail.","points":["Trained using Google Colab GPU","Exported to ONNX for inference","Weights are not in the repository snapshot"]},
+   {"label":"04 / EVALUATION","title":"Report the metric that was measured","body":"Held-out evaluation reports Dice 0.785 and IoU 0.646. A hairline subset reports Dice 0.815. These quantify mask overlap, not physical crack width.","points":["Dice 0.785","IoU 0.646","Hairline-crack Dice 0.815"]},
+   {"label":"05 / MEASUREMENT","title":"Pixels become dimensions after calibration","body":"Mask post-processing, skeletonization, and distance transforms support geometric estimates. User-provided scale calibration converts pixel distances into estimated physical units; without calibration, results remain pixel-based.","points":["Length, average and maximum width","Counts, density, coverage, branching, orientation","Synthetic known-geometry checks for calculation logic"]},
+   {"label":"06 / APPLICATION","title":"Offline inference and reporting","body":"FastAPI separates inference and measurement from a React and TypeScript interface. ONNX Runtime supports CPU inference; reports include CSV, Excel, PDF, and PNG.","points":["Local/offline-capable workflow","Width categories are not structural ratings","Qualified engineering judgment remains necessary"]}
+  ]
+ },
+ "voice-ai-platform":{
+  "number":"02","category":"Professional work · Voice AI · Application engineering","title":"Voice AI & high-volume data systems",
+  "intro":"A sanitized case study of AI applications developed at Mars BPO: outbound voice agents integrated with VICIdial and a bulk phone-scrubbing platform designed for large datasets.",
+  "source":"Enterprise work · implementation and customer data remain private",
+  "technologies":["Python","React","PostgreSQL","REST APIs","VICIdial","LLMs · RAG · STT · TTS","Docker · cloud deployment"],
+  "note":"The phone-scrubbing application was designed to process millions of records; this describes platform capacity, not a verified count processed. No customer data or credentials are published.",
+  "sections":[
+   {"label":"01 / CONTEXT","title":"Two production-oriented workflows","body":"The work combined bulk record processing with outbound AI voice. Implementations and business data are private, so this case study stays at a sanitized architecture level.","points":["Bulk phone lookup and file processing","Federal DNC, State DNC, and business-specific categories","Outbound calling integrated with VICIdial"]},
+   {"label":"02 / PHONE SCRUBBER","title":"A scalable processing workflow","body":"The platform accepted single lookups and bulk files, then categorized records. Python, React, PostgreSQL, and REST APIs supported the application; it was designed for million-record scale.","points":["Input records → processing → categorized results","Designed for large files; no actual processing total claimed","Customer records omitted"]},
+   {"label":"03 / VOICE AGENTS","title":"Telephony connected to conversational AI","body":"Outbound agents integrated with VICIdial and combined LLM/RAG with speech recognition and synthesis. The résumé describes customer-intent analysis and automated call-disposition updates.","points":["VICIdial outbound calling integration","STT → LLM/RAG conversation → TTS response","Intent analysis and call-disposition workflow"]},
+   {"label":"04 / DELIVERY","title":"End-to-end application engineering","body":"Work spanned APIs, interfaces, data persistence, integrations, containers, and cloud deployment. Sensitive system configuration is omitted.","points":["Python APIs and React interface","PostgreSQL and Docker","Hetzner Cloud and Oracle Cloud"]}
+  ]
+ },
+ "autonomous-drone":{
+  "number":"03","category":"Hardware + software · Computer vision · Robotics","title":"DJI Tello tracking & surveillance system",
+  "intro":"A personally assembled and physically flown drone project, combining DJI Tello with computer vision, target tracking, responsive control, and manual safety overrides.",
+  "source":"Hardware project · repository is private",
+  "technologies":["DJI Tello","Python","OpenCV","YuNet face detection","Kalman tracking","PID flight control","Keyboard override"],
+  "note":"You confirmed the system was built and physically flown. No flight count or numeric latency claim is shown. The diagram describes a software workflow, not flight footage.",
+  "sections":[
+   {"label":"01 / HARDWARE + SOFTWARE","title":"Build the aircraft, then connect software","body":"The project joins a physical DJI Tello with a real-time control application. Software receives camera frames, tracks a face, and generates movement commands while retaining direct pilot controls.","points":["Assembled and connected to DJI Tello","Live video and tracking workflow","Physical flight testing confirmed by the developer"]},
+   {"label":"02 / VISION","title":"Find and maintain the target","body":"The current repository documents YuNet face detection and a constant-velocity Kalman tracker. Its live-frame design favors recent frames instead of a growing video backlog.","points":["OpenCV with YuNet detector","Single-target tracking with Kalman filtering","User-selected target and on-screen feedback"]},
+   {"label":"03 / CONTROL","title":"Translate tracking into bounded movement","body":"A flight controller maps target position and distance into yaw, vertical, and distance commands. PID control, a dead zone, and slew-rate limits are documented to reduce oscillation and abrupt changes.","points":["Yaw, altitude, and distance control axes","Manual keyboard flight controls","Takeoff, landing, emergency-stop commands"]},
+   {"label":"04 / VALIDATION","title":"Physical flight, without invented metrics","body":"You confirmed that the assembled system was physically flown and completed tracking and surveillance tasks. This records your clarification without claiming an unverified flight count or a universal no-delay guarantee.","points":["Physical flight testing confirmed by developer","No flight count published without exact confirmation","No claim of unsupervised operation or safety certification"]}
+  ]
+ },
+ "llm-agent-benchmarking":{
+  "number":"04","category":"Experimental · Local language models · Robot simulation","title":"NavLab: local LLM agents for safe navigation",
+  "intro":"A research platform that tests local language models for interpreting navigation tasks while deterministic systems control every movement.",
+  "repository":"https://github.com/waleed-khan-743726/Benchmarking_LLM","source":"View public repository ↗",
+  "technologies":["Ollama · local models","FastAPI · Pydantic","React · TypeScript · Three.js","Deterministic A*","SQLite · Python"],
+  "metrics":[["24","reference observations"],["3","local models compared"],["4/4","optimized match per model"],["0","invalid routes in run"]],
+  "note":"The experiment uses two scenarios and two repetitions per group. Optimized mean times include cached responses recorded as zero. This is a bounded demonstration, not a general model ranking.",
+  "images":[["../../assets/navlab-simulator.webp","NavLab three-dimensional robot navigation simulator from the repository."]],
+  "sections":[
+   {"label":"01 / QUESTION","title":"Can an LLM interpret without controlling movement?","body":"A language model translates a request into a strict task schema, while deterministic planning and validation decide the route.","points":["Natural-language task interpretation","Editable warehouse map and obstacles","Baseline and optimized prompt comparisons"]},
+   {"label":"02 / SAFETY","title":"Intent is flexible; execution stays deterministic","body":"Pydantic validation, deterministic normalization, four-directional A*, and an independent route validator govern movement. The LLM does not generate or authorize robot motion.","points":["LLM → validated task schema","A* → independently validated route","Stop before a changed obstacle, then replan"]},
+   {"label":"03 / EXPERIMENT","title":"Preserve successes and failures","body":"The reference experiment contains 24 observations: three models, two prompt modes, two scenarios, and two repetitions. Baseline failures remain in the evidence.","points":["Qwen2.5 0.5B: baseline 0/4; optimized 4/4","Qwen3 0.6B: baseline 0/4; optimized 4/4","SmolLM2 1.7B Q4: baseline 0/4; optimized 4/4"]},
+   {"label":"04 / OBSERVED LATENCY","title":"Useful measurements, narrowly scoped","body":"Optimized means were 7,228 ms, 5,711 ms, and 14,738 ms. Each includes two validated cache hits recorded at zero wall time.","points":["All 24 deterministic routes passed validation","Optimized score was 4/4 in these scenarios","Two scenarios and repetitions per group"]}
+  ]
+ },
+ "urdu-emotion-recognition":{
+  "number":"05","category":"Speech intelligence · Machine learning","title":"Urdu voice emotion recognition",
+  "intro":"A speech-classification application exploring acoustic features and supervised machine learning to predict emotion labels from Urdu voice recordings.",
+  "repository":"https://github.com/waleed-khan-743726/voice-emotion-recognition","source":"View public repository ↗",
+  "technologies":["Python","Librosa","MFCC · spectral features","Scikit-learn","Flask"],
+  "note":"The public repository describes a Flask audio upload and prediction workflow. It publishes no dataset size or evaluation metrics, so none are claimed here.",
+  "sections":[
+   {"label":"01 / PROBLEM","title":"Speech carries more than words","body":"The project explores emotion classification from voice recordings. The repository describes happy, sad, angry, and neutral output labels.","points":["Audio input through Flask","Emotion label prediction","Supervised classification"]},
+   {"label":"02 / FEATURES","title":"Turn audio into measurable signals","body":"The résumé describes MFCC and spectral features. The repository lists librosa, joblib, and scikit-learn for processing and inference.","points":["MFCC and spectral features","Feature representation for supervised models","Serialized model artifacts loaded for inference"]},
+   {"label":"03 / APPLICATION","title":"A small interface for practical inference","body":"The repository includes a Flask interface for uploading WAV audio and receiving a prediction. It describes real-time inference but publishes no latency benchmark.","points":["Flask application","WAV upload workflow","Prediction presented to the user"]},
+   {"label":"04 / TAKEAWAY","title":"From audio signal to an application","body":"This connects preprocessing, feature extraction, model training, and a web interface. Public evaluation results are unavailable."}
+  ]
+ },
+ "movie-recommendation":{
+  "number":"06","category":"Recommendation systems · Application engineering","title":"Content-based movie recommendations",
+  "intro":"A movie discovery workflow that combines descriptive metadata, ranks related items by cosine similarity, and presents five suggestions in Streamlit.",
+  "repository":"https://github.com/waleed-khan-743726/Movie_Recommendation_System","source":"View public repository ↗",
+  "technologies":["Python","Pandas","Scikit-learn","Cosine similarity","Streamlit","TMDB posters"],
+  "note":"The repository includes a notebook and Streamlit app. The app expects serialized movie and similarity objects absent from the repository snapshot; no hosted demo is claimed.",
+  "sections":[
+   {"label":"01 / DATA","title":"Build one usable movie catalogue","body":"The notebook combines movie metadata and selects genre, keywords, title, overview, cast, and director information for recommendation features.","points":["Merge datasets on title","Handle missing values and duplicates","Normalize descriptive metadata"]},
+   {"label":"02 / REPRESENTATION","title":"Describe each film with text features","body":"Selected tags are combined and vectorized. Cosine similarity between movie vectors determines the ranking.","points":["Genres, keywords, overview, cast, and director","Text vectorization","Cosine similarity across movie vectors"]},
+   {"label":"03 / EXPERIENCE","title":"Return a compact recommendation list","body":"The Streamlit interface returns the five highest-ranked related titles with poster images fetched from TMDB.","points":["Interactive title selection","Five ranked recommendations","TMDB poster display"]},
+   {"label":"04 / TAKEAWAY","title":"From notebook to small application","body":"This connects data preparation, similarity scoring, and a UI. Serialized runtime data is missing from the repository snapshot."}
+  ]
+ },
+ "apple-store-analysis":{
+  "number":"07","category":"Data analytics · Exploratory analysis","title":"Apple App Store exploratory analysis",
+  "intro":"Notebook-based analysis of App Store data quality, missing values, price and app-size distributions, and outlier handling.",
+  "repository":"https://github.com/waleed-khan-743726/AppleStore_EDA","source":"View public repository ↗",
+  "technologies":["Python","Pandas","Seaborn","Matplotlib","Jupyter Notebook"],
+  "note":"The notebook includes causal or market claims from a scatter plot that the analysis does not establish; those conclusions are not repeated.",
+  "sections":[
+   {"label":"01 / DATA QUALITY","title":"Understand the dataset before conclusions","body":"The notebook reviews columns, value variety, missingness, and null handling in an Apple App Store dataset.","points":["Inspect fields and values","Identify missing data","Review and clean null records"]},
+   {"label":"02 / EXPLORATION","title":"Inspect distributions and relationships","body":"Scatter plots explore price, app size, reviews, and content rating. App size is converted from bytes to megabytes.","points":["Price against app size","Paid apps and content ratings","Visual inspection for outliers"]},
+   {"label":"03 / CLEANING","title":"Treat extreme values explicitly","body":"The notebook discusses outliers and applies an IQR-based approach. Conclusions stay limited to what the plots demonstrate.","points":["Inspect potential outliers","Apply IQR-based handling","Keep analytical decisions visible"]},
+   {"label":"04 / TAKEAWAY","title":"Keep claims narrower than the evidence","body":"This shows a notebook workflow for data quality, visualization, and outlier handling, not a validated market recommendation."}
+  ]
+ },
+ "veyronix-website":{
+  "number":"08","category":"Software engineering · Digital products","title":"Veyronix Technology website",
+  "intro":"A multi-page company website combining a clear visual experience with integrations for business workflows and customer engagement.",
+  "repository":"https://github.com/waleed-khan-743726/veyronix-technology-website","source":"View public repository ↗",
+  "technologies":["JavaScript","Firebase","Google APIs","Frontend engineering"],
+  "sections":[
+   {"label":"01 / BRIEF","title":"A website as a working product surface","body":"The project combines a multi-page company presence with connected workflows, using the site as an entry point for information and engagement.","points":["Multi-page website structure","Service and company content","Integration-oriented experience"]},
+   {"label":"02 / IMPLEMENTATION","title":"Design, integrations, and delivery","body":"The existing portfolio project summary identifies JavaScript, Firebase, and Google APIs as the implementation stack.","points":["JavaScript website","Firebase integration","Google API connections"]},
+   {"label":"03 / TAKEAWAY","title":"Build for the organization using the site","body":"This project complements AI work with product-facing web development and third-party service integration."}
+  ]
+ }
+}
+
