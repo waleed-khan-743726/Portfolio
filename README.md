@@ -4,7 +4,7 @@ Static, accessible portfolio website deployed on Vercel.
 
 ## Run locally
 
-Serve this directory over HTTP (case-study pages load shared JSON data):
+Serve directory over HTTP (case-study pages load shared JSON data):
 
     python -m http.server 4173
 
