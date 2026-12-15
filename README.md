@@ -1,4 +1,4 @@
-# Muhammad Waleed — Portfolio
+# Muhammad Waleed Khan — Portfolio
 
 Static, accessible portfolio website deployed on Vercel.
 
